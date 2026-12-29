@@ -7,7 +7,7 @@ android {
     namespace = "com.example.pedaleo"
     compileSdk = 36
     defaultConfig {
-        applicationId = "com.example.pedaleo"
+        applicationId = "com.cgasper79.xcadey.cadencia"
         minSdk = 27
         targetSdk = 36
         versionCode = buildVersionCode

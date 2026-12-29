@@ -5,4 +5,4 @@ dependencyResolutionManagement {
         google(); mavenCentral()
     }
 }
-rootProject.name = "pedaleo"
+rootProject.name = "cadencia"
