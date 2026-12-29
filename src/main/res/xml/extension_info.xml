@@ -1,0 +1,10 @@
+<xcadey-extension id="pedaleo-real" fitFile="true">
+    <permissions>
+        <permission id="LIVE_RIDE"/>
+        <permission id="FIT"/>
+    </permissions>
+    <data-field id="dashboard" label="Eficiencia de pedaleo" graphical="true"
+        description="Pedaleo frente a inercia, velocidad y pedaladas" showHeader="false" showBorder="false"
+        inputs="elapsedSeconds,speedMetersPerSecond,averageSpeedMetersPerSecond,distanceMeters,cadenceRpm,powerWatts,localClockSeconds,sunriseLocalSeconds,sunsetLocalSeconds" />
+    <ride-layout id="full" label="Pedaleo a pantalla completa" rows="1:1" />
+</xcadey-extension>
