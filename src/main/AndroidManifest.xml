@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <queries><package android:name="com.xcadey.bike_computer"/></queries>
-    <application android:label="Cadence-Extension">
+    <application android:icon="@mipmap/ic_launcher" android:label="Cadence-Extension">
         <activity android:name=".SetupActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
