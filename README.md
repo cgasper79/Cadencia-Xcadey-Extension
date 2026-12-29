@@ -1,6 +1,6 @@
-# Pedaleo Real
+# Cadence-Extension
 
-**Pedaleo Real** is an Android ride extension for XCADEY bike computers. It shows live pedaling metrics and separates time spent pedaling from time spent coasting while a ride is in progress.
+**Cadence-Extension** is an Android ride extension for XCADEY bike computers. It shows live pedaling metrics and separates time spent pedaling from time spent coasting while a ride is in progress.
 
 The extension provides:
 
