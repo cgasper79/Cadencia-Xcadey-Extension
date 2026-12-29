@@ -93,10 +93,9 @@ public final class RideExtension extends XcadeyExtension {
 
         r.setTextViewText(R.id.real, pedal > 0 ? String.format(ES, "%.0f", strokes * 60 / pedal) : "--");
         r.setTextViewText(R.id.strokes, data ? String.format(ES, "%,d", Math.round(strokes)) : "--");
-        // DIAGNÓSTICO temporal: datos tal como llegan (-- = no llega).
-        r.setTextViewText(R.id.footer, "cad " + num("%.0f", cad, 1)
-                + "  W " + num("%.0f", m.get(Metric.POWER_WATTS), 1)
-                + "  v " + num("%.0f", v, 3.6));
+        // Footer con tiempo y distancia total.
+        r.setTextViewText(R.id.footer, num("%.1f", dist, 0.001) + " km   "
+        + (time == null ? "--" : clock(time)));
 
         // Escala el diseño de 432x576 al hueco que dé el ciclocomputador.
         if (c.widthPx() > 0 && c.heightPx() > 0) {
