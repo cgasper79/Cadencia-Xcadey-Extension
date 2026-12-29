@@ -1,11 +1,18 @@
 plugins { id("com.android.application") version "8.11.1" }
 
 val releaseKeystorePath = providers.environmentVariable("ANDROID_KEYSTORE_PATH").orNull
+val buildVersionCode = providers.gradleProperty("versionCode").orNull?.toInt() ?: 1
 
 android {
     namespace = "com.example.pedaleo"
     compileSdk = 36
-    defaultConfig { applicationId = "com.example.pedaleo"; minSdk = 27; targetSdk = 36; versionCode = 1; versionName = "1.0" }
+    defaultConfig {
+        applicationId = "com.example.pedaleo"
+        minSdk = 27
+        targetSdk = 36
+        versionCode = buildVersionCode
+        versionName = "1.0"
+    }
     if (releaseKeystorePath != null) {
         signingConfigs {
             create("release") {
