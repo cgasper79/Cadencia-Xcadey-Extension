@@ -41,7 +41,67 @@ The workflow builds a signed release APK. Its `versionCode` is generated from th
 
 ### Build locally
 
-The project uses Gradle, Android SDK 36, Java 17, and the XCADEY SDK. Publish the XCADEY SDK to a local Maven repository first, as shown in `.github/workflows/apk.yml`. Then build a debug APK with `assembleDebug`, or configure the signing environment variables below and build a signed release APK with `assembleRelease`.
+The project uses Android Gradle Plugin 8.11.1, Gradle 8.13, Java 17, Android SDK 36, and the XCADEY SDK. This repository does not include a Gradle wrapper. The XCADEY SDK checkout provides the wrapper used for local builds and by GitHub Actions.
+
+#### 1. Install the local prerequisites
+
+- Install **Android Studio** and **Git**.
+- In Android Studio's **SDK Manager**, install **Android SDK Platform 36** and the Android SDK build tools recommended by Android Studio.
+- In **Settings/Preferences → Build, Execution, Deployment → Build Tools → Gradle**, set **Gradle JDK** to Android Studio's embedded JDK 17 (or another JDK 17 installation).
+- Install Gradle 8.13 if you want Android Studio to sync the project directly. In the same Gradle settings, choose a local Gradle 8.13 installation because this repository has no wrapper.
+
+#### 2. Clone the app and the matching XCADEY SDK
+
+Clone both repositories into sibling folders. The SDK commit is pinned to the same revision used by the APK workflow:
+
+```bash
+mkdir -p ~/AndroidStudioProjects/cadencia-work
+cd ~/AndroidStudioProjects/cadencia-work
+git clone https://github.com/cgasper79/Cadencia-Xcadey-Extension.git
+git clone https://github.com/XCADEY-Studio/xcadey-sdk.git sdk-src
+cd sdk-src
+git checkout 5d8cb8ff14b02817c9eb36572a5ce48ce0b500dc
+./gradlew :sdk:publishReleasePublicationToDeveloperBundleRepository
+```
+
+The final command publishes the SDK to `sdk-src/sdk/build/developer-maven`. On Windows, use Git Bash for these commands, or run the equivalent commands in PowerShell with the SDK's `gradlew.bat`.
+
+#### 3. Configure the local SDK repository path
+
+Gradle needs the SDK repository path during project sync as well as builds. Add this property to your **user-level** Gradle properties file, not to a committed project file:
+
+```properties
+xcadeySdkRepository=/absolute/path/to/cadencia-work/sdk-src/sdk/build/developer-maven
+```
+
+On macOS/Linux the file is `~/.gradle/gradle.properties`; on Windows it is `%USERPROFILE%\.gradle\gradle.properties`. Replace the example with the absolute path on your machine. Create the `.gradle` directory and the file if they do not exist. Keep this local property file out of Git.
+
+#### 4. Open and sync the app in Android Studio
+
+1. In Android Studio, choose **Open** and select the `Cadencia-Xcadey-Extension` folder you cloned (the folder containing `settings.gradle.kts`).
+2. If prompted to trust the project, trust it and allow Gradle sync to finish.
+3. If Android Studio asks for a Gradle distribution, select the local Gradle 8.13 installation and confirm that **Gradle JDK** is set to Java 17.
+4. If Android SDK 36 is missing, install it from the SDK Manager and run **Sync Project with Gradle Files** again.
+
+#### 5. Build the APK
+
+To create a debug APK in Android Studio, select **Build → Build Bundle(s) / APK(s) → Build APK(s)**. The output is `build/outputs/apk/debug/app-debug.apk`.
+
+Alternatively, build from a terminal in the app project directory, replacing the SDK path with your local absolute path:
+
+```bash
+../sdk-src/gradlew -p "$PWD" \
+  -PxcadeySdkRepository="$HOME/AndroidStudioProjects/cadencia-work/sdk-src/sdk/build/developer-maven" \
+  assembleDebug
+```
+
+Install the debug APK on a connected device with:
+
+```bash
+adb install -r build/outputs/apk/debug/app-debug.apk
+```
+
+Debug builds use Android's debug signing key and are for local testing. To create a signed release APK, first create a release keystore and configure the four signing environment variables described below, then replace `assembleDebug` with `assembleRelease`. The release APK is written to `build/outputs/apk/release/`.
 
 ## Configure the signing key for GitHub Actions
 
